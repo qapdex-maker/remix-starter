@@ -16,16 +16,16 @@ export default function Index() {
 						Welcome to <span className="sr-only">Remix</span>
 					</h1>
 					<div className="h-[144px] w-[434px]">
-						<img
-							src="/logo-light.png"
-							alt="Remix"
-							className="block w-full dark:hidden"
-						/>
-						<img
-							src="/logo-dark.png"
-							alt="Remix"
-							className="hidden w-full dark:block"
-						/>
+						{/* Optimize image loading by using a picture element with media query.
+						    This prevents the browser speculative preloader from downloading both light and dark logos. */}
+						<picture>
+							<source srcSet="/logo-dark.png" media="(prefers-color-scheme: dark)" />
+							<img
+								src="/logo-light.png"
+								alt="Remix"
+								className="block w-full"
+							/>
+						</picture>
 					</div>
 				</header>
 				<nav className="flex flex-col items-center justify-center gap-4 rounded-3xl border border-gray-200 p-6 dark:border-gray-700">

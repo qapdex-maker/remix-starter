@@ -1,0 +1,3 @@
+## 2026-07-25 - [Logo Speculative Preload Optimization]
+**Learning:** Modern browsers use speculative preloaders to request image resources listed in `<img>` tags before CSS styles (like `dark:hidden` or `hidden`) are fully parsed and applied. Using dual `<img>` tags for light and dark modes results in both images being downloaded unnecessarily on load. Using a responsive `<picture>` element with a `<source>` media query prevents this overhead, ensuring only the correct theme image is downloaded.
+**Action:** When implementing light/dark mode images, always prefer the HTML5 `<picture>` element with responsive `<source media="(prefers-color-scheme: ...)">` over hiding individual `<img>` tags via CSS.
